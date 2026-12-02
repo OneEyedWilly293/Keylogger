@@ -22,7 +22,7 @@ Use Python 3 on Linux or macOS with an interactive terminal.
 ./keylogger.py
 ```
 
-Recording starts on launch. Press `Ctrl+S` in the terminal to stop and see the log path. Each run creates a `keystrokes-*.md` file in the current directory.
+Recording starts on launch. The **Recent input** row shows your latest keypresses, including keys like `[Space]` and `[Backspace]`. Press `Ctrl+S` in the terminal to stop and see the log path. Each run creates a `keystrokes-*.md` file in the current directory.
 
 ![Terminal demo showing how to run Keylogger, type hello, stop with Ctrl+S, and view the saved Markdown log](docs/terminal-demo.gif)
 

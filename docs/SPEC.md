@@ -5,11 +5,13 @@
 | Action | Expected behavior |
 | --- | --- |
 | Launch from an interactive terminal | Create a fresh log, show a recording notice, and begin reading terminal input. |
-| Type into the running terminal | Append one timestamped line per input event delivered by the terminal. |
+| Type into the running terminal | Show recent keypresses in order and append one timestamped line per input event delivered by the terminal. |
 | Type in another window or in the IDE editor | Leave the log unchanged. |
 | Press `Ctrl+S` | Stop recording, restore the terminal, and show the saved log path. |
 | Launch with redirected input or output | Report that an interactive terminal is required. |
 | Launch again | Create a separate log and preserve prior sessions. |
+
+The preview holds up to 32 recent keys and displays as many as fit on one row. Backspace appears as a keypress and keeps the earlier keys visible until they scroll out of the preview.
 
 ## Log format
 

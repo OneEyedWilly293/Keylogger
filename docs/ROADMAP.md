@@ -5,6 +5,7 @@ Use the [product spec](SPEC.md) for expected behavior and [AGENTS.md](../AGENTS.
 ## KL-01 — Record terminal input
 
 - [x] Start recording when launched in an interactive foreground terminal and show a recording notice.
+- [x] Show recent keypresses while recording. Verified text and named keys, terminal resizing, and saved entries in a Linux pseudoterminal.
 - [x] Stop on `Ctrl+S` and restore the terminal.
 
 ## KL-02 — Write the Markdown log
