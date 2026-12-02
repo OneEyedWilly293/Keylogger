@@ -1,29 +1,20 @@
 # Implementation roadmap
 
-Start with KL-01. Use the [product spec](SPEC.md) for expected behavior and [AGENTS.md](../AGENTS.md) for repository conventions.
+Use the [product spec](SPEC.md) for expected behavior and [AGENTS.md](../AGENTS.md) for repository conventions.
 
-## KL-01 — Build the session controls
+## KL-01 — Record terminal input
 
-- [ ] Create a single page with Start, Stop, and Reset, a focusable practice area, session status, and a count display.
-- [ ] Wire up the in-memory session state and connect the controls to it.
+- [x] Start recording when launched in an interactive foreground terminal and show a recording notice.
+- [x] Stop on `Ctrl+S` and restore the terminal.
 
-**Acceptance.** The page opens with an inactive session and `0`. Start focuses the practice area and activates a fresh session. Stop ends the session. Reset clears the count and returns to inactive.
+## KL-02 — Write the Markdown log
 
-## KL-02 — Count eligible presses
+- [x] Write one timestamped line per terminal input event.
+- [x] Create a new log each time and support selecting an output directory.
 
-Depends on KL-01.
+## KL-03 — Verify terminal launch
 
-- [ ] Attach the keyboard handler to the practice area and count eligible input according to the spec.
-- [ ] End the session on Escape, focus loss, or a hidden page.
-
-**Acceptance.** Known practice input produces the expected count. Repeated, ignored, or out-of-area input leaves the count unchanged. The session stays inactive after focus returns.
-
-## KL-03 — Verify the first release
-
-Depends on KL-02.
-
-- [ ] Verify keyboard-only operation, visible focus, and accessible status and count.
-- [ ] Run through the spec with synthetic or test input, including a second session and a page reload.
-- [ ] Add local launch and verification instructions to the README.
-
-**Acceptance.** Every release criterion can be checked locally using the documented steps. Record the browser used and flag any pending checks.
+- [x] Document launch from a regular terminal or an IDE’s integrated terminal.
+- [x] Verify the entry point with synthetic input in a Linux pseudoterminal. Checked terminal isolation, key encoding, timestamps, separate logs, redirected input, and terminal restoration.
+- [x] Verify `Ctrl+S` with terminal flow control enabled before launch. Checked that `Ctrl+C` is recorded as input and that terminal settings are restored on exit, on a log-open failure, and during suspension.
+- [ ] Run a manual smoke test in an IDE’s integrated terminal and on macOS.
